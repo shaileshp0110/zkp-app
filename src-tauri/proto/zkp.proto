@@ -1,0 +1,21 @@
+syntax = "proto3";
+
+package zkp;
+
+message GenerateProofRequest {
+  uint32 secret = 1;
+}
+
+message GenerateProofResponse {
+  bytes proof = 1;
+  bytes public_inputs = 2;
+}
+
+message VerifyProofRequest {
+  bytes proof = 1;
+  bytes public_inputs = 2;
+}
+
+message VerifyProofResponse {
+  bool is_valid = 1;
+}
